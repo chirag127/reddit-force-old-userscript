@@ -25,10 +25,26 @@ State persists per-browser via `GM_setValue`.
 - **Some subreddits** force the new redesign for logged-in users regardless of `old.` host. Those still redirect back — no client-side workaround.
 - **`np.reddit.com`, `i.reddit.com`, `amp.reddit.com`** are not matched. Add manually to `@match` if wanted.
 
+## Run and test
+
+There is no build step and no package manifest. The userscript manager runs the file directly.
+
+Syntax check (offline):
+
+```sh
+node --check reddit-force-old.user.js
+```
+
+No output and exit code 0 means the file parses. There are no automated tests. Test by hand: open `https://www.reddit.com/r/all` with the script enabled and confirm you land on `old.reddit.com/r/all`.
+
+## Project layout
+
+- `reddit-force-old.user.js` - the whole script (metadata block plus one IIFE).
+- `okf/` - durable knowledge notes (architecture, commands, decisions).
+- `LICENSE` - MIT license text.
+
 ## License
 
 MIT.
-
-## Install
 
 [![Install](https://img.shields.io/badge/install-userscript-blue)](https://raw.githubusercontent.com/chirag127/reddit-force-old-userscript/main/reddit-force-old.user.js)
